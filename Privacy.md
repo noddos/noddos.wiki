@@ -26,7 +26,7 @@ The data stores for device- and traffic-stats do store timestamps but as the tim
 
 In the future, we plan to implement web-pages where user can see the history of his reports. Obviously, that would require tracking data back to users so when we implement that functionality, the user would have to opt-in to enable it.
 
-#Examples of client data uploaded:
+# Examples of client data uploaded:
 The noddos client in debug mode saves a copy of the uploaded data in /tmp. Here are examples of uploaded data:
 v1-uploadstats.json:
 
