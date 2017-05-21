@@ -26,9 +26,10 @@ The data stores for device- and traffic-stats do store timestamps but as the tim
 
 In the future, we plan to implement web-pages where user can see the history of his reports. Obviously, that would require tracking data back to users so when we implement that functionality, the user would have to opt-in to enable it.
 
-Examples of client data uploaded:
+#Examples of client data uploaded:
 The noddos client in debug mode saves a copy of the uploaded data in /tmp. Here are examples of uploaded data:
 v1-uploadstats.json:
+
         "DeviceProfileUuid": "6e617357-5a44-4f5a-8675-5ecba34055be",
         "TrafficStats": [
             "ping.enphase.com",
@@ -38,7 +39,9 @@ v1-uploadstats.json:
             "198.61.130.44",
             "132.163.4.102"
         ]
+
 v1-uploaddevices.json:
+
         "DhcpHostname": "",
         "DhcpVendor": "",
         "Hostname": "",
