@@ -29,6 +29,7 @@ In the future, we plan to implement web-pages where user can see the history of 
 
 # Examples of client data uploaded:
 The noddos client in debug mode saves a copy of the uploaded data in /tmp. Here are examples of uploaded data:
+
 v1-uploadstats.json:
 
         "DeviceProfileUuid": "6e617357-5a44-4f5a-8675-5ecba34055be",
