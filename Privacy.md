@@ -22,8 +22,8 @@ The cloud should not store any information that identifies the user that uploade
 To preserve the privacy of users, the metadata of the uploads is stored separately from the payload. The metadata is stored in a non-persistent data store and expires after 7 days. So any information about who uploaded data for what device profiles is erased after 7 days. The payload of the uploads is stored in persistent data stores but does not include information on who uploaded the data.
 
 The only information that could allow discovering who uploaded what payload data would be the timestamps that are in both data stores. If there is a small population of clients then matching the timestamps could allow the data in both data stores to be correlated. We mitigate that problem in two ways:
-The timestamp in the payload is inserted by a worker with a one minute granularity. That means that in a sufficiently large client population, you could not correlate stored payload data with metadata.
-The metadata and the payload are implemented in different data stores that are implemented in different security zones. You would have to have access to both to be able to attempt to correlate the two.
+1. The timestamp in the payload is inserted by a worker with a one minute granularity. That means that in a sufficiently large client population, you could not correlate stored payload data with metadata.
+1. The metadata and the payload are implemented in different data stores that are implemented in different security zones. You would have to have access to both to be able to attempt to correlate the two.
 
 In the future, we plan to implement web-pages where user can see the history of his or her reports. Obviously, that would require tracking data back to users so when we implement that functionality, the user will have to opt-in to enable it.
 
