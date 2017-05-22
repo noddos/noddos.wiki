@@ -48,7 +48,7 @@ v1-uploaddevices.json:
         "Hostname": "",
         "MacOid": "1c:1b:0d",
         "SsdpFriendlyName": "",
-        "SsdpLocation": "http://192.16.1.12/info.html",
+        "SsdpLocation": "http://<IP-address-removed>/info.html",
         "SsdpManufacturer": "SomeCompany",
         "SsdpManufacturerUrl": "",
         "SsdpModelName": "Smartwatch200",
