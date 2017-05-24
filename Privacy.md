@@ -1,7 +1,7 @@
 # Introduction
-People will have understandable concerns about their privacy when collecting traffic statistics and device info from their network and uploading that to a cloud system. The Noddos client and cloud API have a number of features to address these concerns. To give a full overview, I'll:
+People will have understandable concerns about their privacy when collecting traffic statistics and device info from their network and uploading that to a cloud system. The Noddos client and cloud API have a number of features to address these concerns. To give a full overview, we'll:
 * Explain why the data is collected.
-* Show how you can configure the client to only upload the data you allow it to upload or configure the client to not upload any data at all.
+* Show how you can configure the client to not upload any data at all or only upload the data you allow it to upload .
 * Describe what tracking data is added by the cloud system.
 * Provide some samples of data that gets uploaded.
 
@@ -21,9 +21,7 @@ The cloud should not store any information that identifies the user that uploade
 
 To preserve the privacy of users, the metadata of the uploads is stored separately from the payload. The metadata is stored in a non-persistent data store and expires after 7 days. So any information about who uploaded data for what device profiles is erased after 7 days. The payload of the uploads is stored in persistent data stores but does not include information on who uploaded the data.
 
-The only information that could allow discovering who uploaded what payload data would be the timestamps that are in both data stores. If there is a small population of clients then matching the timestamps could allow the data in both data stores to be correlated. We mitigate that problem in two ways:
-1. The timestamp in the payload is inserted by a worker with a one minute granularity. That means that in a sufficiently large client population, you could not correlate stored payload data with metadata.
-1. The metadata and the payload are implemented in different data stores that are implemented in different security zones. You would have to have access to both to be able to attempt to correlate the two.
+The only information that could allow discovering who uploaded what payload data would be the timestamps that are in both data stores. If there is a small population of clients then matching the timestamps could allow the data in both data stores to be correlated. We mitigate that problem by storing the metadata and the payload in different data stores that are implemented in different security zones. You would have to have access to both to be able to attempt to correlate the two. Additionally, the payload is stored after going through an async message bus, providing some variation between the timestamps of the payload and the metadata, with the latter not going through the async message bus. Going forward, we want to make the timestamps in the persistent data stores less granular so that it is not possible to correlate them.
 
 In the future, we plan to implement web-pages where user can see the history of his or her reports. Obviously, that would require tracking data back to users so when we implement that functionality, the user will have to opt-in to enable it.
 
