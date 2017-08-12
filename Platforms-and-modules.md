@@ -1,5 +1,5 @@
 ### Modules
-* AF_PACKET: supports DNS queries and will support DHCP transactions
+* AF_PACKET: supports DNS queries and DHCP transactions
 * Netfilter Conntrack: reads IP flows from /proc/net/nf_conntrack if available or alternatively uses NFCT APIs 
 * SsdpServer: reads UPNP SSDP messages
 
