@@ -2,7 +2,7 @@ Noddos uses DNS data for a number of purposes:
 * To identify devices by matching DNS queries of a devices with any DNS matching rules in the Device Profiles database
 * To report traffic flows: instead of reporting traffic flows based on IP addresses, Noddos looks to see if there are one or more DNS records that resolve in to that IP address
 * to restrict traffic for a device to only those IP address that a DNS record resolves to
-* for making incoming DNS answers are in response to queries that were send out
+* for validating that incoming DNS answers are in response to queries that were sent out
 
 Noddos learns about DNS Resource Records by snooping packets from interfaces specified as Lan or Wan interfaces in its configuration files. It parses these packets and stores the data. The data is stored in multiple memory structures to maximize performance when finding IP addresses for FQDNs or vice versa.
 
