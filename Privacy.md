@@ -54,4 +54,9 @@ v1-uploaddevices.json:
         "SsdpModelUrl": "",
         "SsdpSerialNumber": "",
         "SsdpServer": "",
-        "SsdpUserAgent": "Google Chrome/58.0.3029.96 Linux"
+        "SsdpUserAgent": "Google Chrome/58.0.3029.96 Linux",
+        "MdnsOs": "Windows 10",
+        "MdnsHw": "SomeCompany SomeModel",
+        "MdnsUrl": "http://<IP-address-removed>/web/BONJOUR",
+        "MdnsManufacturer": "SomeCompany",
+        "MdnsModelName": "SomeModel"
