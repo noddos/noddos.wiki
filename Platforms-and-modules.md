@@ -1,7 +1,10 @@
 ### Modules
 * AF_PACKET: supports DNS queries and DHCP transactions
+* Mdns: supports mDNS and parsing of DNS-SD TXT RRs
+* WS-Discovery: limted support for WS-Discovery, send probes and parse XAddrs and Types fields
 * Netfilter Conntrack: reads IP flows from /proc/net/nf_conntrack if available or alternatively uses NFCT APIs 
 * SsdpServer: reads UPNP SSDP messages
+
 
 ### Platforms:
 
