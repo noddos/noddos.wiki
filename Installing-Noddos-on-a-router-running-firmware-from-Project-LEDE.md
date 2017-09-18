@@ -23,3 +23,16 @@ Installing the software is now a snap:
     opkg install luci-app-noddos
 
 The latter installs the Luci web-interface so you can navigate to the Status -> Clients and Network -> Client Firewall menus in the Luci UI. Kudos to Stangri for creating the ipk file for the Noddos web pages.
+
+You'll want to enable periodic downloads of Device Profiles so that your Noddos stays up to date with the latest updates of how to identify devices and what traffic restrictions should be applied. Simply add a crontab entry using your ssh client:
+
+    crontab -e
+        23 */3 * * * /usr/bin/getnoddosdeviceprofiles; if [ $? -gt 0 ]; then service noddos reload; fi
+
+To help build a big device profile database, enable the anonymous upload of device data using your ssh client:
+
+    uci set noddos.@noddos[0].upload='1'
+    uci commit
+    service noddos restart
+
+    
