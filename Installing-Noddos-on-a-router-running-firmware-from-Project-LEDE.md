@@ -29,10 +29,12 @@ You'll want to enable periodic downloads of Device Profiles so that your Noddos 
     crontab -e
         23 */3 * * * /usr/bin/getnoddosdeviceprofiles; if [ $? -gt 0 ]; then service noddos reload; fi
 
-To help build a big device profile database, enable the anonymous upload of device data using your ssh client:
+To help build a big device profile database, enable the anonymous upload of device data to the Noddos cloud using your ssh client:
 
     uci set noddos.@noddos[0].upload='1'
     uci commit
     service noddos restart
 
+# Configuring Noddos
+Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
     
