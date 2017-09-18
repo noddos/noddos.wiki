@@ -1,0 +1,25 @@
+# Finding out the prerequisite info
+This procedure assumes you already have firmware version 17.01.0, 17.01.1 or 17.01.2 from Project LEDE running on your router. Older OpenWRT versions are not supported. You also need to know what processor architecture is used in your router. One way of finding out is go to the [web UI](http://192.168.1.1/) of your router, log in and write down the vendor and model number  from the System - Model table. Look that vendor and model up in the [Project LEDE Table of Hardware](https://lede-project.org/toh/start). When you've found the matching router, click all the way on the right of that row on 'view / edit data'. In the 'Data Entry' table, note the value for the 'Target' row, that's the processor architecture.
+Noddos is not very demanding on the CPU, it typically consumes about 1-2% CPU time. It does consume approximately 8-10MB of DRAM on 32-bit platforms. Additionally, because of all the software dependencies it has, it consumes about 8MB of disk space on your router.
+
+# Adding the Noddos repo to your router
+In this procedure, we add the Noddos_devel feed to the list of software repositories used by 'opkg', the software installation tool of Project LEDE. We'll also add the public key of the Noddos repo so that opkg can verify the digital signature of the software it downloads from that repo. You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings <release> and <arch> in the 'echo' command below with the values that you've previously identified (sample values: `17.01.2' and 'mvebu')
+
+    cat >/tmp/noddos-sw-lededev.pub <<EOF
+    untrusted comment: Noddos LEDE usign key
+    RWQKNafrOP7gIhXrFFsABXwrYefxcnGiSBrRwT3mJpIgpdMJxn8vy1qe
+    EOF
+
+    opkg-key add /tmp/noddos-sw-lededev.pub
+    grep -q 'Noddos_devel' /etc/opkg/customfeeds.conf || \
+        echo 'src/gz Noddos_devel https://noddos.io/dist/lede/releases/<release>/arch/<arch>/packages/devel' \
+        >> /etc/opkg/customfeeds.conf
+    opkg update
+
+# Installing the software
+Installing the software is now a snap:
+
+    opkg install noddos
+    opkg install luci-app-noddos
+
+The latter installs the Luci web-interface so you can navigate to the Status -> Clients and Network -> Client Firewall menus in the Luci UI. Kudos to Stangri for creating the ipk file for the Noddos web pages.
