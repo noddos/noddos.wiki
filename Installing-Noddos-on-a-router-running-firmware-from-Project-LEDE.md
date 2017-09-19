@@ -8,14 +8,12 @@ You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. us
 
     wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/libtins_v3.5-1_<processor>.ipk  
     wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/noddos_0.5.0-1_<processor>.ipk  
-    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/luci-app-noddos_git-17.233.63334-520d5bb-4_all.ipk
-
+   
 # Installing the software
 Installing the software is now a snap:
 
     opkg install noddos_0.5.0_<processor>.ipk
-    opkg install luci-app-noddos_git-17.233.63334-520d5bb-4_all.ipk
-
+   
 The latter installs the Luci web-interface so you can navigate to the Status -> Clients and Network -> Client Firewall menus in the Luci UI. Kudos to Stangri for creating the ipk file for the Noddos web pages.
 
 You'll want to enable periodic downloads of Device Profiles so that your Noddos stays up to date with the latest updates of how to identify devices and what traffic restrictions should be applied. Simply add a crontab entry using your ssh client:
@@ -28,6 +26,9 @@ To help build a big device profile database, enable the anonymous upload of devi
     uci set noddos.@noddos[0].upload='1'
     uci commit
     service noddos restart
+
+# Installing the web interface
+
 
 # Configuring Noddos
 Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
