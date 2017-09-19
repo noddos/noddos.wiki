@@ -35,7 +35,7 @@ Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admi
 Also edit the LanInterfaces list in /etc/noddos/noddos.conf-base. You should put both physical LAN interfaces and bridge interfaces. For example, on a Linksys WRT 1200 AC, the entry would be ['eth0', 'br-lan']. Run 'service noddos restart' after editing this file.
     
 # Backup section
-I'm working on creating a OpenWRT/LEDE feed but don't have it working just yet. Here are the would be instructions:
+I'm working on creating a OpenWRT/LEDE feed but don't have it working just yet. Here are the would-be instructions. Not much use to you but saves me for having to find them back once I've got the feed up and running :-)
 
 # Adding the Noddos repo to your router
 In this procedure, we add the Noddos_devel feed to the list of software repositories used by 'opkg', the software installation tool of Project LEDE. We'll also add the public key of the Noddos repo so that opkg can verify the digital signature of the software it downloads from that repo. You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings <release> and <arch> in the 'echo' command below with the values that you've previously identified (sample values: `17.01.2' and 'mvebu')
