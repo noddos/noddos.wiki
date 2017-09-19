@@ -6,9 +6,9 @@ Noddos is not very demanding on the CPU, it typically consumes about 1-2% CPU ti
 # Downloading the software
 You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings <release>, <arch> and <processor> in the 'wget' command below with the values that you've previously identified (sample values: `17.01.2', 'mvebu')
 
-   wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/libtins_v3.5-1_<processor>.ipk  
-   wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/noddos_0.5.0-1_<processor>.ipk  
-   wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/luci-app-noddos_git-17.233.63334-520d5bb-4_all.ipk
+    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/libtins_v3.5-1_<processor>.ipk  
+    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/noddos_0.5.0-1_<processor>.ipk  
+    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/luci-app-noddos_git-17.233.63334-520d5bb-4_all.ipk
 
 # Installing the software
 Installing the software is now a snap:
