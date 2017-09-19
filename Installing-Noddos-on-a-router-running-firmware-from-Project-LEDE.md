@@ -14,8 +14,6 @@ Installing the software is now a snap:
 
     opkg install noddos_0.5.0_<processor>.ipk
    
-The latter installs the Luci web-interface so you can navigate to the Status -> Clients and Network -> Client Firewall menus in the Luci UI. Kudos to Stangri for creating the ipk file for the Noddos web pages.
-
 You'll want to enable periodic downloads of Device Profiles so that your Noddos stays up to date with the latest updates of how to identify devices and what traffic restrictions should be applied. Simply add a crontab entry using your ssh client:
 
     crontab -e
@@ -28,12 +26,12 @@ To help build a big device profile database, enable the anonymous upload of devi
     service noddos restart
 
 # Installing the web interface
-In the near future, a package will be made available for the Noddos Luci interface. Until that time, you can either manage the configuration of Noddos using UCI under /etc/config/noddos or you can clone the Noddos repository from Github and copy the following files for the LUCI user interface:
+In the near future, a package will be made available for the Noddos Luci interface. Until that time, you can install the web interface with this procedure: Download & copy the following files for the LUCI user interface:
 
-* files/clientdetails -> /www/cgi-bin
-* files/clients.htm -> /usr/lib/lua/luci/view/admin_status
-* files/dkjson.lua -> /usr/lib/lua
-* files/noddos.lua -> /usr/lib/lua/luci/model/cbi/admin_network
+* [clientdetails](https://raw.githubusercontent.com/noddos/noddos/master/files/clientdetails) -> /www/cgi-bin
+* [clients.htm](https://raw.githubusercontent.com/noddos/noddos/master/files/clients.htm) -> /usr/lib/lua/luci/view/admin_status
+* [dkjson.lua](https://raw.githubusercontent.com/noddos/noddos/master/files/dkjson.lua) -> /usr/lib/lua
+* [noddos.lua](https://raw.githubusercontent.com/noddos/noddos/master/files/noddos.lua) -> /usr/lib/lua/luci/model/cbi/admin_network
 
 We need to modify the menu structure of the Luci web interface to point to the Noddos Client and Configuration pages. First edit the file /usr/lib/lua/luci/controller/admin/status.lua. Insert on line 15:
 
@@ -55,14 +53,6 @@ To make sure Luci picks up the menu and module changes, execute:
 
     rm /tmp/luci-modulecache 
     rm /tmp/luci-indexcache
-
-Now we can install the actual Noddos package (and the libtins package that is also needed) that you can download from Noddos website. You'll need to know the version of Lede you are running and the architecture of your platform to be able to select the right build for your router.
-
-    wget https://noddos.io/dist/lede/releases/<lede-release>/arch/<arch>/packages/devel/noddos_v0.4.0-1_<soc>.ipk
-    wget https://noddos.io/dist/lede/releases/<lede-release>/arch/<arch>/packages/devel/libtins_v3.5-1_<soc>.ipk
-    opkg update
-    opkg install libtins_v3.5-1_<soc>.ipk
-    opkg install noddos_0.4.0-1_<soc>.ipk
 
 # Configuring Noddos
 Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
