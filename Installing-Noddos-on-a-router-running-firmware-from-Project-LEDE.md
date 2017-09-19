@@ -28,7 +28,41 @@ To help build a big device profile database, enable the anonymous upload of devi
     service noddos restart
 
 # Installing the web interface
+In the near future, a package will be made available for the Noddos Luci interface. Until that time, you can either manage the configuration of Noddos using UCI under /etc/config/noddos or you can clone the Noddos repository from Github and copy the following files for the LUCI user interface:
 
+* files/clientdetails -> /www/cgi-bin
+* files/clients.htm -> /usr/lib/lua/luci/view/admin_status
+* files/dkjson.lua -> /usr/lib/lua
+* files/noddos.lua -> /usr/lib/lua/luci/model/cbi/admin_network
+
+We need to modify the menu structure of the Luci web interface to point to the Noddos Client and Configuration pages. First edit the file /usr/lib/lua/luci/controller/admin/status.lua. Insert on line 15:
+
+    if nixio.fs.access("/usr/lib/lua/luci/view/admin_status/clients.htm") then
+        entry({"admin", "status", "clients"}, template("admin_status/clients"), _("Clients"), 3)
+    end
+
+Then edit /usr/lib/lua/luci/controller/admin/network.lua, insert on line 116:
+
+    if nixio.fs.access("/usr/lib/lua/luci/model/cbi/admin_network/noddos.lua") then
+        page = entry({"admin", "network", "noddos"}, cbi("admin_network/noddos"), nil)
+        page.target = cbi("admin_network/noddos")
+        page.title = _("Client Tracking")
+        page.order = 55
+        page.leaf = true
+    end
+
+To make sure Luci picks up the menu and module changes, execute:
+
+    rm /tmp/luci-modulecache 
+    rm /tmp/luci-indexcache
+
+Now we can install the actual Noddos package (and the libtins package that is also needed) that you can download from Noddos website. You'll need to know the version of Lede you are running and the architecture of your platform to be able to select the right build for your router.
+
+    wget https://noddos.io/dist/lede/releases/<lede-release>/arch/<arch>/packages/devel/noddos_v0.4.0-1_<soc>.ipk
+    wget https://noddos.io/dist/lede/releases/<lede-release>/arch/<arch>/packages/devel/libtins_v3.5-1_<soc>.ipk
+    opkg update
+    opkg install libtins_v3.5-1_<soc>.ipk
+    opkg install noddos_0.4.0-1_<soc>.ipk
 
 # Configuring Noddos
 Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
