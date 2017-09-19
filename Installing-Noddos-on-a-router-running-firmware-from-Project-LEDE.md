@@ -31,6 +31,8 @@ To help build a big device profile database, enable the anonymous upload of devi
 
 # Configuring Noddos
 Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
+
+Also edit the LanInterfaces list in /etc/noddos/noddos.conf-base. You should put both physical LAN interfaces and bridge interfaces. For example, on a Linksys WRT 1200 AC, the entry would be ['eth0', 'br-lan']. Run 'service noddos restart' after editing this file.
     
 # Backup section
 I'm working on creating a OpenWRT/LEDE feed but don't have it working just yet. Here are the would be instructions:
