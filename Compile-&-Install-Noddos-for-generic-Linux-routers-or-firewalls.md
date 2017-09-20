@@ -50,7 +50,7 @@ Install firewall rules. This example puts the NODDOS user-defined chain at the s
     ip6tables -N NODDOS
     ip6tables -t filter -I FORWARD -j NODDOS
 
-Install a cronjob for user noddos to do this frequently (please pick a randon time of day instead of 3:23am), ie:
+Install a cronjob for the root user to frequently download the latest profiles (please pick a randon time of day instead of 3:23am), ie:
 
     23 */3 * * * bash /usr/bin/getnoddosdeviceprofiles; if [ $? -gt 0 ]; then kill -SIGHUP $(cat /var/lib/noddos/noddos.pid); fi
 
