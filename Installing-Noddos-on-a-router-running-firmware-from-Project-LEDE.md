@@ -4,7 +4,7 @@ This procedure assumes you already have firmware version 17.01.0, 17.01.1 or 17.
 Noddos is not very demanding on the CPU, it typically consumes about 1-2% CPU time. It does consume approximately 8-10MB of DRAM on 32-bit platforms. Additionally, because of all the software dependencies it has, it consumes about 8MB of disk space on your router.
 
 # Downloading the software
-You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings <release>, <arch> and <processor> in the 'wget' command below with the values that you've previously identified (sample values: `17.01.2', 'mvebu')
+You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings '<release>', '<arch>' and '<processor>' in the 'wget' command below with the values that you've previously identified (sample values: `17.01.2', 'mvebu')
 
     wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/libtins_v3.5-1_<processor>.ipk  
     wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/noddos_0.5.0-1_<processor>.ipk  
