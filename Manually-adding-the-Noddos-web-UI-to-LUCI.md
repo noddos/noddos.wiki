@@ -1,27 +1,14 @@
-Clone the [Noddos repository from Github](https://github.com/noddos/noddos) and copy the following files for the LUCI user interface:
+Download & copy the following files for the LUCI user interface to your router:
 
-* files/clientdetails -> /www/cgi-bin
-* files/clients.htm -> /usr/lib/lua/luci/view/admin_status
-* files/dkjson.lua -> /usr/lib/lua
-* files/noddos.lua -> /usr/lib/lua/luci/model/cbi/admin_network
-
-We need to modify the menu structure of the Luci web interface to point to the Noddos Client and Configuration pages. First edit the file /usr/lib/lua/luci/controller/admin/status.lua. Insert on line 15:
-
-    if nixio.fs.access("/usr/lib/lua/luci/view/admin_status/clients.htm") then
-        entry({"admin", "status", "clients"}, template("admin_status/clients"), _("Clients"), 3)
-    end
-
-Then edit /usr/lib/lua/luci/controller/admin/network.lua, insert on line 116:
-
-    if nixio.fs.access("/usr/lib/lua/luci/model/cbi/admin_network/noddos.lua") then
-        page = entry({"admin", "network", "noddos"}, cbi("admin_network/noddos"), nil)
-        page.target = cbi("admin_network/noddos")
-        page.title = _("Client Tracking")
-        page.order = 55
-        page.leaf = true
-    end
+* [clientdetails](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/htdocs/cgi-bin/clientdetails) -> /www/cgi-bin/clientdetails
+* [clients.htm](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/luasrc/view/noddos/clients.htm) -> /usr/lib/lua/luci/view/clients.htm
+* [noddos.lua](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/luasrc/model/cbi/noddos.lua) -> /usr/lib/lua/luci/model/cbi/noddos.lua
+* [noddos.lua](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/luasrc/controller/noddos.lua) -> /usr/lib/lua/luci/controller/noddos.lua
+* [40_luci-noddos](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/root/etc/uci-defaults/40_luci-noddos) -> /etc/uci-defaults/40_luci-noddos
 
 To make sure Luci picks up the menu and module changes, execute:
 
     uci set luci.ccache.enable=0
     uci commit luci
+
+
