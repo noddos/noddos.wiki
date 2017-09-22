@@ -23,5 +23,5 @@ Then edit /usr/lib/lua/luci/controller/admin/network.lua, insert on line 116:
 
 To make sure Luci picks up the menu and module changes, execute:
 
-    rm /tmp/luci-modulecache
-    rm /tmp/luci-indexcache
+    uci set luci.ccache.enable=0
+    uci commit luci
