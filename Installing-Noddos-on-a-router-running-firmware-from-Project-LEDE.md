@@ -51,8 +51,8 @@ Then edit /usr/lib/lua/luci/controller/admin/network.lua, insert on line 116:
 
 To make sure Luci picks up the menu and module changes, execute:
 
-    rm /tmp/luci-modulecache 
-    rm /tmp/luci-indexcache
+    uci set luci.ccache.enable=0
+    uci commit luci
 
 # Configuring Noddos
 Go to the [Luci Noddos configuration page](https://192.168.1.1/cgi-bin/luci/admin/network/noddos) and whitelist the IP- or MAC addresses of the devices that you don't want monitored. Whitelisting them here will also make sure their data does not get uploaded to the Noddos cloud.
