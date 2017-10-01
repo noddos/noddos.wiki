@@ -34,4 +34,4 @@ Noddos persists data in the DeviceMatches.json and DeviceDump.json files. Readin
        sudo cp noddos/files/openresty/{clients,clientdetails}.html /var/lib/noddos/www
        sudo service restart openresty
 
-* Point your browser to http://<ip-of-your-server>/noddos/clients.html
+* Point your browser to http://(ip-of-your-server)/noddos/clients.html
