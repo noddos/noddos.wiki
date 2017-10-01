@@ -7,7 +7,7 @@ Noddos persists data in the DeviceMatches.json and DeviceDump.json files. Readin
         sudo add-apt-repository -y "deb http://openresty.org/package/ubuntu $(lsb_release -sc) main"
         sudo apt-get update
 
-* Install the [Bungle LUA Resty templates](opm get bungle/lua-resty-template) tooling
+* Install the [Bungle LUA Resty templates](https://github.com/bungle/lua-resty-template) tooling
 
         sudo opm get bungle/lua-resty-template
 
