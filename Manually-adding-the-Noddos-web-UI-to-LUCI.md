@@ -6,7 +6,7 @@ Download & copy the following files for the LUCI user interface to your router:
 * [noddos.lua](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/luasrc/controller/noddos.lua) -> /usr/lib/lua/luci/controller/noddos.lua
 * [40_luci-noddos](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/root/etc/uci-defaults/40_luci-noddos) -> /etc/uci-defaults/40_luci-noddos
 
-To make sure Luci picks up the menu and module changes, execute:
+The script to install all the bits is:
 
     PWD=$CWD
     cd /www/cgi-bin
