@@ -20,7 +20,7 @@ __FirewallBlockTraffic__: Boolean that specifies whether firewall rules should b
 
 __PidFile__: Location for file with the pid of the noddos client.  Default: /var/lib/noddos/noddos.pid
 
-__UploadMode__: If and how Noddos show upload data: Possible values: None or Anonymous.
+__UploadMode__: If and how Noddos uploads data: Possible values: None or Anonymous.
 
 __WhitelistedMacAddresses__: list of ethernet MAC addresses that that should not have any data uploaded to the cloud. Default: empty list of strings
 
@@ -32,7 +32,7 @@ __ReportTrafficToRfc1918__: should traffic to RFC1918 IP addresses be uploaded t
 
 __WanInterfaces__: Interfaces on which Noddos should accept DNS answers. Default: empty list causes Noddos to discard all DNS answers, so one or more values should be provided for DNS snooping to work.
 
-__LanInterfaces__: Interfaces on which Noddos should listen for DNS messages without answers. Currently unimplemented but planned: Noddos will only listen to SSDP multicast on these interfaces and Noddos will only perform ARP lookups on these interfaces. Default: empty list, which means Noddos will discard DNS queries so one or more values should be provided for DNS snooping to work.
+__LanInterfaces__: Interfaces on which Noddos should listen for DNS messages without answers. Noddos only performs ARP requests on these interfaces. Currently unimplemented but planned: Noddos will only listen to SSDP/mDNS/WS-Discovery multicast on these interfaces. Default: empty list, which means Noddos will discard DNS queries so one or more values should be provided for DNS snooping to work.
 
 __WsDiscoveryProbeInterval__: Interval between sending of WS-Discovery probes. Setting it to 0 disables sending probes. Default: 3600 seconds
 
@@ -49,6 +49,14 @@ __DebugFlowTrack__: Enable debugging output for the FlowTrack class implementing
 __DebugSSdp__: Enable debugging output for the SsdpServer class, if debugging is enabled through the command line. Default: false
 
 __DebugWsDiscovery__: Enable debugging output for the WS-Discovery class, if debugging is enabled through the command line. Default: false
+
 __DebugMdns__: Enable debugging output for the mDNS class, if debugging is enabled through the command line. Default: false
 
 __DebugPacketSnoop__: Enable debugging output for the PacketSnoop and TcpSnoop classes used for snooping DHCP and DNS traffic, if debugging is enabled through the command line. Default: false
+
+__ListenIpAddresses__:
+
+__ListenInterfaces__:
+
+__ExpireHost__: Hosts last seen more than this many seconds will be deleted from the database. Default: 604800
+
