@@ -1,19 +1,7 @@
-# Finding out the prerequisite info
-This procedure assumes you already have firmware version 17.01.0, 17.01.1 or 17.01.2 from Project LEDE running on your router. Older OpenWRT versions are not supported. You also need to know what build architecture and package architecture are used in your router. One way of finding out is go to the [web UI](http://192.168.1.1/) of your router, log in and write down the vendor and model number  from the System - Model table. Look that vendor and model up in the [Project LEDE Table of Hardware](https://lede-project.org/toh/start). When you've found the matching router, click all the way on the right of that row on 'view / edit data'. In the 'Data Entry' table, note the value for the 'Target' row, that's the build architecture. Also note down the value of 'Package Architecture' row.
+Installing Noddos on your router running Lede 17.01 (.0/.1/.2/.3) is now trivial. Log in to the Luci web-page, navigate to the System menu and select Software. In the Download and Install box you enter 'noddos' and click OK.
 
 Noddos is not very demanding on the CPU, it typically consumes about 1-2% CPU time. It does consume approximately 8-10MB of DRAM on 32-bit platforms. Additionally, because of all the software dependencies it has, it consumes about 8MB of disk space on your router.
 
-# Downloading the software
-You'll need to ssh in to the IP address (ie 192.168.1.1) of your router (e.g. using the [putty client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)). Make sure you change the strings "release", "arch" and "processor" in the 'wget' command below with the values that you've previously identified (sample values: `17.01.2', 'mvebu')
-
-    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/libtins_v3.5-1_<processor>.ipk  
-    wget https://noddos.io/dist/lede/releases/<release>/arch/<buildarch>/packages/devel/noddos_0.5.0-1_<processor>.ipk  
-   
-# Installing the software
-Installing the software is now a snap:
-
-    opkg install noddos_0.5.0_<processor>.ipk
-   
 You'll want to enable periodic downloads of Device Profiles so that your Noddos stays up to date with the latest updates of how to identify devices and what traffic restrictions should be applied. Simply add a crontab entry using your ssh client:
 
     crontab -e
