@@ -6,6 +6,18 @@ Install development packages for libcurl, libopenssl and libnetfilter_conntrack
 
     sudo apt install libssl-dev libnetfilter-conntrack-dev libcurl4-openssl-dev libtins-dev libipset-dev
 
+Clone, compile and install yaml-cpp
+
+    git clone https://github.com/jbeder/yaml-cpp.git
+    cd yaml-cpp
+    mkdir build
+    cd build
+    cmake -DBUILD_SHARED_LIBS=OFF ..
+    make
+    sudo make install
+
+Now compile Noddos
+
     git clone https://github.com/noddos/noddos
     cd noddos
     cmake .
