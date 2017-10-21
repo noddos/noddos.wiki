@@ -1,4 +1,4 @@
-Download & copy the following files for the LUCI user interface to your router:
+You can now use opkg and the Luci Software management web page to install the Noddos UI but if you want to run the latest and greatest then download & copy the following files for the LUCI user interface to your router:
 
 * [clientdetails](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/htdocs/cgi-bin/clientdetails) -> /www/cgi-bin/clientdetails
 * [clients.htm](https://raw.githubusercontent.com/noddos/noddos/master/files/luci-app-noddos/luasrc/view/noddos/clients.htm) -> /usr/lib/lua/luci/view/noddos/clients.htm
