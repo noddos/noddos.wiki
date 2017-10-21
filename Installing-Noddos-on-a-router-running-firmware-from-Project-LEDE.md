@@ -15,4 +15,4 @@ To contribute in building a big device profile database, enable the anonymous up
 Also edit the LanInterfaces list. You should put both physical LAN interfaces and bridge interfaces. For example, on a Linksys WRT 1200 AC, the entry would be ['eth0', 'br-lan'] and this is the default configuration. 
 
 # Seeing the results
-You can see the discovered clients under the [Luci Status -> Noddos Clients](http://192.168.1.1/cgi-bin/luci/admin/status/noddos) page. Noddos is configured to only report traffic violations by clients. To see any violations, look in your log files for 'Noddos-IPtables-LOG', `logread -e Noddos-IPtables-LOG`
+You can see the discovered clients under the [Luci Status -> Noddos Clients](http://192.168.1.1/cgi-bin/luci/admin/status/noddos) page. Expect to wait up to 5 minutes to find some clients, other clients may take a couple of hours to maybe even two days to discover. Noddos is configured to only report traffic violations by clients. To see any violations, look in your log files for 'Noddos-IPtables-LOG', `logread -e Noddos-IPtables-LOG`
