@@ -19,8 +19,10 @@ Clone, compile and install yaml-cpp
 Now compile Noddos
 
     git clone https://github.com/noddos/noddos
-    cd noddos
-    cmake .
+    cd noddos/src
+    mkdir Release
+    cd Release
+    cmake -DCMAKE_BUILD_TYPE=Release ..
     make
     sudo apt install openssl libcurl3 libtins3.4 brotli wget libnetfilter-conntrack3 ca-certificates ipset iptables-persistent
     make test
