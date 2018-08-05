@@ -2,19 +2,30 @@
 Your Linux DIY router should be running a Linux kernel 2.6.13 or newer. These instructions assume you have the development tools such as C++, ld, make, cmake installed.
 
 ### Compile Noddos yourself
-Install development packages for libcurl, libopenssl and libnetfilter_conntrack
+Install development packages for libcurl, libpcap, libopenssl and libnetfilter_conntrack and install cmake
 
-    sudo apt install libssl-dev libnetfilter-conntrack-dev libcurl4-openssl-dev libtins-dev libipset-dev
+    sudo apt install libssl-dev libnetfilter-conntrack-dev  \
+                     libpcap-dev libcurl4-openssl-dev \
+                     libtins-dev libipset-dev cmake
 
 Clone, compile and install yaml-cpp
 
     git clone https://github.com/jbeder/yaml-cpp.git
-    cd yaml-cpp
-    mkdir build
-    cd build
+    mkdir yaml-cpp/build
+    cd yaml-cpp/build
     cmake -DBUILD_SHARED_LIBS=OFF ..
     make
     sudo make install
+
+Clone, compile and install libtins-v4.0
+
+    git clone https://github.com/mfontanini/libtins.git
+    mkdir libtins/build
+    cd libtins/build
+    cmake -DLIBTINS_ENABLE_CXX11=1 -DLIBTINS_ENABLE_ACK_TRACKER=0 -DLIBTINS_ENABLE_WPA2=0 -DLIBTINS_ENABLE_DOT11=0  ..
+    make
+    sudo make install
+    sudo ldconfig
 
 Now compile Noddos
 
@@ -24,7 +35,7 @@ Now compile Noddos
     cd Release
     cmake -DCMAKE_BUILD_TYPE=Release ..
     make
-    sudo apt install openssl libcurl3 libtins3.4 brotli wget libnetfilter-conntrack3 ca-certificates ipset iptables-persistent
+    sudo apt install openssl libcurl3 brotli wget libnetfilter-conntrack3 ca-certificates ipset iptables-persistent
     make test
 
 ### Install Noddos
